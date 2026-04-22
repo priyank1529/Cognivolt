@@ -1,0 +1,16 @@
+{
+  "id": 1234567890,
+  "rawContent": "Just shipped a new feature that uses RAG to surface your saved content. The knowledge graph is the key piece that makes connections across 6+ months of saved items.",
+  "user": {
+    "id": 987654321,
+    "username": "test_user",
+    "displayname": "Test User"
+  },
+  "date": "2026-03-19T10:00:00Z",
+  "likeCount": 142,
+  "retweetCount": 23,
+  "replyCount": 7,
+  "inReplyToTweetId": null,
+  "inReplyToUser": null,
+  "quotedTweet": null
+}

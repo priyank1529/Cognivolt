@@ -1,0 +1,18 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:03.000
+Welcome to this video on machine learning.
+
+00:00:03.000 --> 00:00:06.500
+Today we're going to cover the basics of neural networks.
+
+00:00:06.500 --> 00:00:10.000
+A neural network consists of layers of interconnected nodes.
+
+00:00:10.000 --> 00:00:14.200
+Each node applies a transformation to its input and passes the result forward.
+
+00:00:14.200 --> 00:00:18.000
+Training involves adjusting weights to minimize the loss function.

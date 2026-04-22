@@ -1,0 +1,47 @@
+# CogniVault - Docker Compose
+# Uses shared infrastructure: PostgreSQL (local:5432), Redis (local:6379)
+# Credentials are sourced from ./backend/.env via env_file
+
+services:
+  worker:
+    build: ./backend
+    env_file: ./backend/.env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@host.docker.internal:5432/${POSTGRES_DB:-cognivault}
+      REDIS_URL: redis://:${REDIS_PASSWORD}@host.docker.internal:6379/1
+    command: celery -A app.tasks.celery_app worker --loglevel=info --concurrency=4
+    restart: unless-stopped
+    volumes:
+      - ./backend/app:/app/app
+    network_mode: bridge
+
+  beat:
+    build: ./backend
+    env_file: ./backend/.env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@host.docker.internal:5432/${POSTGRES_DB:-cognivault}
+      REDIS_URL: redis://:${REDIS_PASSWORD}@host.docker.internal:6379/1
+    command: celery -A app.tasks.celery_app beat --loglevel=info
+    restart: unless-stopped
+    volumes:
+      - ./backend/app:/app/app
+    network_mode: bridge
+
+  flower:
+    build: ./backend
+    env_file: ./backend/.env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      REDIS_URL: redis://:${REDIS_PASSWORD}@host.docker.internal:6379/1
+    ports:
+      - "5555:5555"
+    command: celery -A app.tasks.celery_app flower --port=5555
+    restart: unless-stopped
+    volumes:
+      - ./backend/app:/app/app
+    network_mode: bridge
